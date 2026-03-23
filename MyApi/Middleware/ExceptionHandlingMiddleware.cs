@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using MyApi.Domain.Exceptions;
 
 namespace MyApi.Middleware;
 
@@ -12,10 +13,29 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
         {
             await next(context);
         }
+        catch (ValidationException ex)
+        {
+            logger.LogWarning(ex, "Validation error");
+            await WriteErrorAsync(context, HttpStatusCode.BadRequest, ex.Message);
+        }
+        catch (NotFoundException ex)
+        {
+            logger.LogInformation(ex, "Resource not found");
+            await WriteErrorAsync(context, HttpStatusCode.NotFound, ex.Message);
+        }
+        catch (PersistenceException ex)
+        {
+            logger.LogError(ex, "Persistence error");
+            await WriteErrorAsync(context, HttpStatusCode.BadRequest, ex.Message);
+        }
         catch (DbUpdateException ex)
         {
             logger.LogError(ex, "Database update error");
             await WriteErrorAsync(context, HttpStatusCode.BadRequest, "Database update failed.");
+        }
+        catch (OperationCanceledException)
+        {
+            context.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
         }
         catch (Exception ex)
         {

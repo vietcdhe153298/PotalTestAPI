@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyApi.Application.Interfaces;
 using MyApi.Domain.Common;
+using MyApi.Domain.Exceptions;
 using MyApi.Infrastructure.Persistence;
 
 namespace MyApi.Infrastructure.Repositories;
@@ -18,15 +19,29 @@ public class Repository<TEntity>(PortalDbContext dbContext) : IRepository<TEntit
 
     public async Task<TEntity> AddAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        await _dbSet.AddAsync(entity, cancellationToken);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return entity;
+        try
+        {
+            await _dbSet.AddAsync(entity, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return entity;
+        }
+        catch (DbUpdateException ex)
+        {
+            throw new PersistenceException($"Failed to create {typeof(TEntity).Name}.", ex);
+        }
     }
 
     public async Task UpdateAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
-        _dbSet.Update(entity);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        try
+        {
+            _dbSet.Update(entity);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex)
+        {
+            throw new PersistenceException($"Failed to update {typeof(TEntity).Name}.", ex);
+        }
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
@@ -37,8 +52,15 @@ public class Repository<TEntity>(PortalDbContext dbContext) : IRepository<TEntit
             return false;
         }
 
-        _dbSet.Remove(entity);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return true;
+        try
+        {
+            _dbSet.Remove(entity);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex)
+        {
+            throw new PersistenceException($"Failed to delete {typeof(TEntity).Name}.", ex);
+        }
     }
 }
