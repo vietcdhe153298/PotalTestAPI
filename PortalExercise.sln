@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyApi", "MyApi\MyApi.csproj", "{5BAFB0DB-F756-45C3-A4C7-229B2D9A1C62}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SupermarketInventoryChecker", "SupermarketInventoryChecker\SupermarketInventoryChecker.csproj", "{825DBCEC-7185-439E-9700-A0334FDFD848}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{5BAFB0DB-F756-45C3-A4C7-229B2D9A1C62}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BAFB0DB-F756-45C3-A4C7-229B2D9A1C62}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5BAFB0DB-F756-45C3-A4C7-229B2D9A1C62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{825DBCEC-7185-439E-9700-A0334FDFD848}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{825DBCEC-7185-439E-9700-A0334FDFD848}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{825DBCEC-7185-439E-9700-A0334FDFD848}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{825DBCEC-7185-439E-9700-A0334FDFD848}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
